@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      color: #111827;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      height: 50px;
+    }
+
+    .meta {
+      text-align: right;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th {
+      background: #f3f4f6;
+      padding: 10px;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    td:last-child,
+    th:last-child {
+      text-align: right;
+    }
+
+    .total {
+      width: 300px;
+      margin-left: auto;
+      margin-top: 30px;
+      border: 1px solid #e5e7eb;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f9fafb;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .total-row.final {
+      font-weight: bold;
+      font-size: 16px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 10px;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 12px;
+      text-align: center;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <img src="{{logoBase64}}" class="logo" />
+    <div class="meta">
+      <div><strong>INVOICE</strong></div>
+      <div>No: {{number}}</div>
+      <div>{{date}}</div>
+    </div>
+  </div>
+
+  <p><strong>Bill To:</strong><br/>{{customer}}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Harga</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each items}}
+      <tr>
+        <td>{{name}}</td>
+        <td>{{qty}}</td>
+        <td>{{price}}</td>
+        <td>{{total}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <div class="total">
+    <div class="total-row">
+      <span>Subtotal</span>
+      <span>{{subtotal}}</span>
+    </div>
+    <div class="total-row final">
+      <span>Total</span>
+      <span>{{grandTotal}}</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    Invoice dibuat otomatis dan sah tanpa tanda tangan.
+  </div>
+
+</body>
+</html>

@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "handlebars": "^4.7.8",
     "next": "16.1.0",
+    "puppeteer": "^24.34.0",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
